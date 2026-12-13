@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plan smarter international trips with Jourvyn. Explore travel planning, packing, flights, budgeting, safety and practical travel advice.">
+<title>Travel Tips & Guides | Jourvyn</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #24332e;
+  --green: #526b5c;
+  --cream: #f8f7f2;
+  --white: #ffffff;
+  --muted: #737b75;
+  --line: #e8e7df;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container { width: min(1160px, 90%); margin: auto; }
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--green); }
+
+nav { display: flex; gap: 27px; flex-wrap: wrap; }
+
+nav a {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover, nav a.active { color: var(--green); }
+
+.hero {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+  linear-gradient(90deg, rgba(17,31,25,.78), rgba(17,31,25,.2)),
+  url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content { max-width: 700px; padding: 85px 0; }
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.25;
+}
+
+h1 { font-size: clamp(42px,6vw,65px); margin-bottom: 20px; }
+
+.hero p { font-size: 16px; color: #f0f0ec; }
+
+section { padding: 70px 0; }
+
+.section-heading {
+  max-width: 700px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.section-heading h2 { font-size: 35px; margin-bottom: 12px; }
+
+.section-heading p { color: var(--muted); font-size: 14px; }
+
+.intro {
+  max-width: 850px;
+  text-align: center;
+  margin: auto;
+}
+
+.intro p { font-size: 15px; color: var(--muted); }
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 24px;
+  background: var(--green);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 3px;
+}
+
+.btn:hover { background: var(--ink); }
+
+.checklist { background: #eeeee7; }
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.check-item {
+  background: white;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.check-item h3 { font-size: 19px; margin-bottom: 8px; }
+
+.check-item p { font-size: 13px; color: var(--muted); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.card-body { padding: 22px; }
+
+.tag {
+  font-size: 10px;
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.card h3 { font-size: 21px; margin: 10px 0; }
+
+.card p { font-size: 13px; color: var(--muted); }
+
+.read {
+  display: inline-block;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.category { scroll-margin-top: 90px; }
+
+.alternate { background: #eeeee7; }
+
+.category-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.category-nav a {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 10px 16px;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.category-nav a:hover {
+  background: var(--green);
+  color: white;
+}
+
+.closing {
+  background: var(--green);
+  text-align: center;
+  padding: 80px 20px;
+  color: white;
+}
+
+.closing h2 { font-size: 37px; margin-bottom: 15px; }
+
+.closing p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 14px;
+  color: #e8eee9;
+}
+
+.closing .btn { background: white; color: var(--green); }
+
+footer {
+  background: #26352e;
+  color: white;
+  padding: 45px 0 25px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+footer p, footer a { font-size: 12px; color: #d4ddd7; }
+
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+.copyright {
+  border-top: 1px solid #526158;
+  margin-top: 30px;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 11px;
+  color: #c5cec8;
+}
+
+@media(max-width:850px) {
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .check-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  .nav { padding: 15px 0; flex-direction: column; }
+  nav { justify-content: center; gap: 12px 18px; }
+  nav a { font-size: 12px; }
+  .hero { min-height: 430px; }
+  .cards, .check-grid { grid-template-columns: 1fr; }
+  section { padding: 52px 0; }
+  .section-heading h2 { font-size: 29px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo">Jourvyn<span>.</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="discover.html">Discover</a>
+      <a href="index.html#deals">Travel Deals</a>
+      <a href="travel-tips.html" class="active">Travel Tips</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">Plan • Prepare • Explore</div>
+    <h1>Travel Smarter. Explore Further.</h1>
+    <p>
+      Good journeys begin with good preparation.
+      Explore practical travel advice, useful planning guides
+      and helpful tips to make every trip easier and more enjoyable.
+    </p>
+    <a href="#articles" class="btn">Explore Travel Guides →</a>
+  </div>
+</div>
+
+<section>
+  <div class="container intro">
+    <div class="section-heading">
+      <h2>Make Every Journey Easier</h2>
+    </div>
+    <p>
+      Whether you're planning your first international holiday
+      or preparing for another adventure, the right information
+      can make all the difference. From booking flights and
+      choosing accommodation to managing your travel budget
+      and understanding local customs, Jourvyn brings together
+      practical advice to help you travel with confidence.
+    </p>
+    <div class="category-nav">
+      <a href="#planning">Travel Planning</a>
+      <a href="#flights">Flights & Stay</a>
+      <a href="#packing">Packing</a>
+      <a href="#money">Money</a>
+      <a href="#safety">Safety</a>
+      <a href="#transport">Transport</a>
+    </div>
+  </div>
+</section>
+
+<section class="checklist">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Before You Go: Travel Checklist</h2>
+      <p>
+        A little preparation goes a long way.
+        Remember these essentials before leaving home.
+      </p>
+    </div>
+
+    <div class="check-grid">
+      <div class="check-item">
+        <h3>Travel Documents</h3>
+        <p>Check passport validity, visa requirements, bookings and entry documents.</p>
+      </div>
+      <div class="check-item">
+        <h3>Travel Insurance</h3>
+        <p>Choose suitable cover for medical emergencies, cancellations and belongings.</p>
+      </div>
+      <div class="check-item">
+        <h3>Flights & Stay</h3>
+        <p>Confirm your flights, accommodation and airport transfers.</p>
+      </div>
+      <div class="check-item">
+        <h3>Money & Payments</h3>
+        <p>Arrange international payment options and some local currency.</p>
+      </div>
+      <div class="check-item">
+        <h3>Connectivity</h3>
+        <p>Check roaming, local SIM or eSIM options before departure.</p>
+      </div>
+      <div class="check-item">
+        <h3>Health & Essentials</h3>
+        <p>Pack necessary medication and check destination health advice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Travel Guides & Advice</h2>
+      <p>
+        Explore practical information to help you prepare
+        for a smoother international travel experience.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card" id="planning">
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80" alt="Travel planning with a world map">
+        <div class="card-body">
+          <span class="tag">Travel Planning</span>
+          <h3>How to Plan an International Trip</h3>
+          <p>
+            Learn how to choose destinations, prepare an itinerary,
+            organise documents and plan your travel budget.
+          </p>
+          <a href="#planning-details" class="read">Read travel advice →</a>
+        </div>
+      </article>
+
+      <article class="card" id="flights">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="Airplane in the sky">
+        <div class="card-body">
+          <span class="tag">Flights & Accommodation</span>
+          <h3>How to Find the Right Flights and Stay</h3>
+          <p>
+            Compare flight options, understand booking conditions
+            and choose accommodation that suits your trip.
+          </p>
+          <a href="#flight-details" class="read">Read travel advice →</a>
+        </div>
+      </article>
+
+      <article class="card" id="packing">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Travel backpack and luggage">
+        <div class="card-body">
+          <span class="tag">Packing & Essentials</span>
+          <h3>Smart Packing for International Travel</h3>
+          <p>
+            Pack efficiently with useful luggage tips,
+            clothing essentials and cabin baggage advice.
+          </p>
+          <a href="#packing-details" class="read">Read travel advice →</a>
+        </div>
+      </article>
+
+      <article class="card" id="money">
+        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80" alt="Money and currency">
+        <div class="card-body">
+          <span class="tag">Budget & Money</span>
+          <h3>Managing Money When Travelling Abroad</h3>
+          <p>
+            Understand currency exchange, overseas card payments,
+            ATM fees and everyday travel expenses.
+          </p>
+          <a href="#money-details" class="read">Read travel advice →</a>
+        </div>
+      </article>
+
+      <article class="card" id="safety">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Scenic travel destination">
+        <div class="card-body">
+          <span class="tag">Safety & Insurance</span>
+          <h3>Travel Safety and Insurance Essentials</h3>
+          <p>
+            Learn how to protect your belongings, prepare
+            for emergencies and choose appropriate insurance.
+          </p>
+          <a href="#safety-details" class="read">Read travel advice →</a>
+        </div>
+      </article>
+
+      <article class="card" id="transport">
+        <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=80" alt="Scenic journey through nature">
+        <div class="card-body">
+          <span class="tag">Transport & Local Culture</span>
+          <h3>Getting Around and Experiencing Local Culture</h3>
+          <p>
+            Explore local transport options, cultural etiquette
+            and ways to connect respectfully with local communities.
+          </p>
+          <a href="#culture-details" class="read">Read travel advice →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="alternate" id="planning-details">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Travel Planning: Start with the Essentials</h2>
+      <p>
+        Good planning helps you make informed choices
+        without filling every moment of your holiday.
+      </p>
+    </div>
+
+    <div class="check-grid">
+      <div class="check-item">
+        <h3>Choose Your Destination</h3>
+        <p>Consider your interests, budget, preferred climate and available travel time.</p>
+      </div>
+      <div class="check-item">
+        <h3>Check Entry Requirements</h3>
+        <p>Research visa rules, passport validity and official entry requirements for your nationality.</p>
+      </div>
+      <div class="check-item">
+        <h3>Create a Realistic Itinerary</h3>
+        <p>Allow enough time for sightseeing, transport, rest and unexpected discoveries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flight-details">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Flights & Accommodation</h2>
+      <p>
+        The right flight and accommodation choices can
+        make your journey more comfortable.
+      </p>
+    </div>
+
+    <div class="check-grid">
+      <div class="check-item">
+        <h3>Compare Flight Options</h3>
+        <p>Look beyond ticket prices. Consider baggage allowances, connections and arrival times.</p>
+      </div>
+      <div class="check-item">
+        <h3>Choose the Right Location</h3>
+        <p>Consider transport links, nearby attractions and the character of the neighbourhood.</p>
+      </div>
+      <div class="check-item">
+        <h3>Read Booking Conditions</h3>
+        <p>Understand cancellation policies, refund conditions and additional charges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alternate" id="packing-details">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Packing & Travel Essentials</h2>
+      <p>
+        Pack for your destination, the weather and the
+        activities you have planned.
+      </p>
+    </div>
+
+    <div class="check-grid">
+      <div class="check-item">
+        <h3>Travel Documents</h3>
+        <p>Keep your passport, bookings, insurance details and important documents accessible.</p>
+      </div>
+      <div class="check-item">
+        <h3>Clothing</h3>
+        <p>Choose versatile clothing suitable for the local climate and cultural expectations.</p>
+      </div>
+      <div class="check-item">
+        <h3>Useful Essentials</h3>
+        <p>Bring chargers, travel adapters, toiletries and any personal essentials you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="money-details">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Budgeting & Money Abroad</h2>
+      <p>
+        Plan your spending and understand the payment
+        options available at your destination.
+      </p>
+    </div>
+
+    <div class="check-grid">
+      <div class="check-item">
+        <h3>Understand Local Currency</h3>
+        <p>Check exchange rates and compare currency conversion options before travelling.</p>
+      </div>
+      <div class="check-item">
+        <h3>International Cards</h3>
+        <p>Check foreign transaction fees and tell your bank about travel if required.</p>
+      </div>
+      <div class="check-item">
+        <h3>Plan Daily Spending</h3>
+        <p>Budget for meals, transport, attractions, shopping and unexpected costs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alternate" id="safety-details">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Safety & Travel Insurance</h2>
+      <p>
+        Being prepared helps you deal with unexpected
+        situations while travelling.
+      </p>
+    </div>
+
+    <div class="check-grid">
+      <div class="check-item">
+        <h3>Choose Suitable Insurance</h3>
+        <p>Review medical cover, cancellations, baggage protection and policy exclusions.</p>
+      </div>
+      <div class="check-item">
+        <h3>Protect Your Belongings</h3>
+        <p>Keep valuables secure and store copies of important documents separately.</p>
+      </div>
+      <div class="check-item">
+        <h3>Know Emergency Contacts</h3>
+        <p>Save local emergency numbers and the contact details of your embassy or consulate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="culture-details">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Transport & Local Culture</h2>
+      <p>
+        Explore destinations with greater confidence
+        and enjoy meaningful local experiences.
+      </p>
+    </div>
+
+    <div class="check-grid">
+      <div class="check-item">
+        <h3>Explore Public Transport</h3>
+        <p>Learn about local trains, buses, metro systems and transport passes.</p>
+      </div>
+      <div class="check-item">
+        <h3>Understand Local Customs</h3>
+        <p>Research dress expectations, greetings, dining etiquette and local traditions.</p>
+      </div>
+      <div class="check-item">
+        <h3>Travel Respectfully</h3>
+        <p>Respect local communities, cultural sites, wildlife and the natural environment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <h2>Travel Well. Make Memories.</h2>
+  <p>
+    Every great journey brings new experiences and perspectives.
+    Prepare well, stay curious and enjoy discovering the world.
+  </p>
+  <a href="discover.html" class="btn">Find Your Next Destination →</a>
+</div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="logo">Jourvyn<span>.</span></div>
+        <p>Discover. Explore. Experience.</p>
+        <p>Travel inspiration for curious minds.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover</a>
+        <a href="travel-tips.html">Travel Tips</a>
+        <a href="index.html#about">About</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 Jourvyn. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

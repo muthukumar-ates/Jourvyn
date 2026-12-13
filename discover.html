@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover inspiring destinations around the world. Explore beautiful cities, tropical islands, nature escapes and unforgettable travel experiences with Jourvyn.">
+<title>Discover the World | Jourvyn</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #24332e;
+  --green: #526b5c;
+  --cream: #f8f7f2;
+  --white: #ffffff;
+  --muted: #737b75;
+  --line: #e8e7df;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container { width: min(1160px, 90%); margin: auto; }
+
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--green); }
+
+nav { display: flex; gap: 27px; flex-wrap: wrap; }
+
+nav a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+nav a:hover, nav a.active { color: var(--green); }
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  background:
+  linear-gradient(90deg, rgba(15,28,23,.75), rgba(15,28,23,.12)),
+  url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center/cover;
+  color: white;
+}
+
+.hero-content { max-width: 650px; padding: 90px 0; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(43px, 6vw, 72px); margin-bottom: 22px; }
+
+.hero p { font-size: 17px; max-width: 550px; color: #f2f2ed; }
+
+.btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 13px 25px;
+  background: var(--green);
+  color: white;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn:hover { background: var(--ink); }
+
+section { padding: 76px 0; }
+
+.section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.section-heading h2 { font-size: 36px; margin-bottom: 13px; }
+
+.section-heading p { color: var(--muted); font-size: 14px; }
+
+.continents {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 13px;
+}
+
+.continent {
+  background: white;
+  padding: 23px 10px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.continent:hover {
+  background: var(--green);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: .25s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card img {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body { padding: 22px; }
+
+.tag {
+  font-size: 10px;
+  color: var(--green);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.card h3 { font-size: 22px; margin: 9px 0; }
+
+.card p { font-size: 13px; color: var(--muted); }
+
+.read {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.travel-styles { background: #eeeee7; }
+
+.style-card {
+  position: relative;
+  min-height: 300px;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  background-size: cover;
+  background-position: center;
+}
+
+.style-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,.75));
+}
+
+.style-card div {
+  position: relative;
+  color: white;
+  padding: 25px;
+}
+
+.style-card h3 { font-size: 25px; margin-bottom: 8px; }
+
+.style-card p { font-size: 12px; }
+
+.style-card a {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inspiration {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.inspiration h2 { font-size: 38px; margin-bottom: 15px; }
+
+.inspiration p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 14px;
+  color: #e8eee9;
+}
+
+.inspiration .btn { background: white; color: var(--green); }
+
+footer {
+  background: #26352e;
+  color: white;
+  padding: 45px 0 25px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+footer p, footer a { font-size: 12px; color: #d4ddd7; }
+
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+.copyright {
+  border-top: 1px solid #526158;
+  margin-top: 30px;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 11px;
+  color: #c5cec8;
+}
+
+@media(max-width:850px) {
+  .continents { grid-template-columns: repeat(3,1fr); }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  nav { gap: 14px; }
+}
+
+@media(max-width:600px) {
+  .nav { padding: 15px 0; flex-direction: column; }
+  nav { justify-content: center; gap: 12px 18px; }
+  nav a { font-size: 12px; }
+  .hero { min-height: 490px; }
+  .cards { grid-template-columns: 1fr; }
+  .continents { grid-template-columns: repeat(2,1fr); }
+  section { padding: 55px 0; }
+  .section-heading h2 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo">Jourvyn<span>.</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="discover.html" class="active">Discover</a>
+      <a href="index.html#deals">Travel Deals</a>
+      <a href="travel-tips.html">Travel Tips</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">Discover • Explore • Experience</div>
+    <h1>Discover Places That Inspire You</h1>
+    <p>
+      From beautiful coastal escapes and charming cities to
+      extraordinary natural landscapes, discover destinations
+      that make you want to explore the world.
+    </p>
+    <a href="#destinations" class="btn">Explore Destinations →</a>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <h2>Explore the World</h2>
+      <p>
+        Every continent has something special to offer.
+        Find inspiration for your next journey and discover
+        places worth adding to your travel list.
+      </p>
+    </div>
+
+    <div class="continents">
+      <a href="#europe" class="continent">Europe</a>
+      <a href="#asia" class="continent">Asia</a>
+      <a href="#africa" class="continent">Africa</a>
+      <a href="#americas" class="continent">North America</a>
+      <a href="#americas" class="continent">South America</a>
+      <a href="#oceania" class="continent">Oceania</a>
+    </div>
+  </div>
+</section>
+
+<section id="destinations">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Featured Destinations</h2>
+      <p>
+        Explore remarkable destinations around the world,
+        each offering its own culture, scenery and experiences.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card" id="europe">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Colourful Italian coastal villages">
+        <div class="card-body">
+          <span class="tag">Europe</span>
+          <h3>Amalfi Coast, Italy</h3>
+          <p>
+            Discover colourful seaside villages, scenic coastal
+            roads, Mediterranean food and beautiful ocean views.
+          </p>
+          <a class="read" href="#guide">Explore destination →</a>
+        </div>
+      </article>
+
+      <article class="card" id="asia">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" alt="Traditional streets in Kyoto Japan">
+        <div class="card-body">
+          <span class="tag">Asia</span>
+          <h3>Kyoto, Japan</h3>
+          <p>
+            Experience traditional temples, peaceful gardens,
+            historic streets and the beauty of Japanese culture.
+          </p>
+          <a class="read" href="#guide">Explore destination →</a>
+        </div>
+      </article>
+
+      <article class="card" id="africa">
+        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80" alt="African wildlife and savannah">
+        <div class="card-body">
+          <span class="tag">Africa</span>
+          <h3>Kenya</h3>
+          <p>
+            Discover extraordinary wildlife, vast landscapes
+            and memorable safari experiences.
+          </p>
+          <a class="read" href="#guide">Explore destination →</a>
+        </div>
+      </article>
+
+      <article class="card" id="americas">
+        <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=800&q=80" alt="Mountain and lake landscape in Patagonia">
+        <div class="card-body">
+          <span class="tag">South America</span>
+          <h3>Patagonia</h3>
+          <p>
+            Explore dramatic mountains, glaciers, turquoise
+            lakes and spectacular hiking routes.
+          </p>
+          <a class="read" href="#guide">Explore destination →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=800&q=80" alt="Tropical island and beach">
+        <div class="card-body">
+          <span class="tag">Asia</span>
+          <h3>Bali, Indonesia</h3>
+          <p>
+            Enjoy tropical beaches, lush rice terraces,
+            cultural experiences and relaxed island life.
+          </p>
+          <a class="read" href="#guide">Explore destination →</a>
+        </div>
+      </article>
+
+      <article class="card" id="oceania">
+        <img src="https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=800&q=80" alt="Beautiful mountain scenery">
+        <div class="card-body">
+          <span class="tag">Oceania</span>
+          <h3>New Zealand</h3>
+          <p>
+            Discover scenic road trips, mountain scenery,
+            beautiful lakes and outdoor adventures.
+          </p>
+          <a class="read" href="#guide">Explore destination →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="travel-styles" id="guide">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Travel Your Way</h2>
+      <p>
+        Whether you prefer relaxing by the sea, exploring
+        vibrant cities or discovering the great outdoors,
+        there is a journey for every kind of traveller.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="style-card"
+        style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80')">
+        <div>
+          <h3>Beach Escapes</h3>
+          <p>Beautiful beaches, island life and coastal adventures.</p>
+          <a href="#more">Discover beach destinations →</a>
+        </div>
+      </div>
+
+      <div class="style-card"
+        style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80')">
+        <div>
+          <h3>City Breaks</h3>
+          <p>Explore culture, architecture, food and city life.</p>
+          <a href="#more">Explore city destinations →</a>
+        </div>
+      </div>
+
+      <div class="style-card"
+        style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80')">
+        <div>
+          <h3>Nature & Adventure</h3>
+          <p>Discover mountains, forests, lakes and open landscapes.</p>
+          <a href="#more">Find outdoor adventures →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="container">
+    <div class="section-heading">
+      <h2>More Places to Discover</h2>
+      <p>
+        Add these destinations to your travel inspiration list
+        and start planning your next adventure.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=800&q=80" alt="Venice canals">
+        <div class="card-body">
+          <span class="tag">Italy</span>
+          <h3>Venice</h3>
+          <p>Canals, historic architecture and romantic waterways.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80" alt="Taj Mahal India">
+        <div class="card-body">
+          <span class="tag">India</span>
+          <h3>Agra</h3>
+          <p>Discover remarkable architecture and rich heritage.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80" alt="New York City skyline">
+        <div class="card-body">
+          <span class="tag">United States</span>
+          <h3>New York City</h3>
+          <p>Experience iconic landmarks, neighbourhoods and culture.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="inspiration">
+  <h2>Your Next Journey Starts Here</h2>
+  <p>
+    The world is full of places waiting to be discovered.
+    Keep exploring, follow your curiosity and find inspiration
+    for journeys that become lasting memories.
+  </p>
+  <a href="travel-tips.html" class="btn">Explore Travel Tips →</a>
+</div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="logo">Jourvyn<span>.</span></div>
+        <p>Discover. Explore. Experience.</p>
+        <p>Travel inspiration for curious minds.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="discover.html">Discover</a>
+        <a href="travel-tips.html">Travel Tips</a>
+        <a href="index.html#about">About</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 Jourvyn. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
